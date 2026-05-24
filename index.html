@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resume Builder</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+
+    <div class="builder-sidebar">
+        <div class="sidebar-header">
+            <h2>Resume Builder</h2>
+        </div>
+
+        <div class="tabs">
+            <button class="tab-btn active" onclick="openTab('details-tab')">Edit Details</button>
+            <button class="tab-btn" onclick="openTab('templates-tab')">Templates</button>
+        </div>
+
+        <div id="details-tab" class="tab-content active">
+            <div class="form-section">
+                <h3>Personal Info</h3>
+                <label>Full Name</label>
+                <input type="text" id="name" placeholder="John Doe" oninput="updateResume()">
+                
+                <label>Job Title</label>
+                <input type="text" id="title" placeholder="Software Engineer" 
+                oninput="updateResume()">
+                
+                <label>Email</label>
+                <input type="text" id="email" placeholder="email@example.com" oninput="updateResume()">
+                
+                <label>Phone</label>
+                <input type="text" id="phone" placeholder="+91 98765 43210" oninput="updateResume()">
+                
+                <label>Location</label>
+                <input type="text" id="location" placeholder="Indore, India" oninput="updateResume()">
+                
+                <label>LinkedIn / Portfolio</label>
+                <input type="text" id="link" placeholder="linkedin.com/in/johndoe" oninput="updateResume()">
+            </div>
+
+            <div class="form-section">
+                <h3>Profile Summary</h3>
+                <textarea id="summary" placeholder="Write a short professional bio..." oninput="updateResume()"></textarea>
+            </div>
+
+            <div class="form-section">
+                <h3>Experience</h3>
+                <small>Format: Role | Company | Year</small>
+                <textarea id="experience" rows="5" placeholder="Senior Dev | Google | 2020-Present&#10;Junior Dev | Amazon | 2018-2020" oninput="updateResume()"></textarea>
+            </div>
+
+            <div class="form-section">
+                <h3>Projects</h3>
+                <small>Format: Project Name | Description</small>
+                <textarea id="projects" rows="5" placeholder="E-commerce App | Built with React & Node.js&#10;Portfolio Site | HTML/CSS Resume Builder" oninput="updateResume()"></textarea>
+            </div>
+
+            <div class="form-section">
+                <h3>Education</h3>
+                <small>Format: Degree | University | Year</small>
+                <textarea id="education" placeholder="B.Tech CS | RGPV Indore | 2019" oninput="updateResume()"></textarea>
+            </div>
+
+            <div class="form-section">
+                <h3>Skills</h3>
+                <input type="text" id="skills" placeholder="HTML, CSS, JS, Python, SQL" oninput="updateResume()">
+            </div>
+
+            <div class="form-section">
+                <h3>Certifications / Languages</h3>
+                <textarea id="extras" placeholder="AWS Certified Solutions Architect&#10;English, Hindi" oninput="updateResume()"></textarea>
+            </div>
+            
+            <button class="print-btn" onclick="window.print()">Download PDF</button>
+        </div>
+
+        <div id="templates-tab" class="tab-content">
+            <p>Select a style:</p>
+            <div class="template-buttons">
+                <button onclick="changeTemplate('template-classic')">1. Classic</button>
+                <button onclick="changeTemplate('template-modern')">2. Modern  </button>
+                <button onclick="changeTemplate('template-creative')">3. Creative</button>
+                <button onclick="changeTemplate('template-minimal')">4. Minimalist</button>
+                <button onclick="changeTemplate('template-executive')">5. Executive</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="resume-preview-area">
+        <div id="resume-container" class="resume template-classic">
+            
+            <header class="resume-header">
+                <h1 id="preview-name">John Doe</h1>
+                <p id="preview-title" class="title">Software Engineer</p>
+                <div class="contact-info">
+                    <span id="preview-email">email@example.com</span><br>
+                    <span id="preview-phone">123-456-7890</span><br>
+                    <span id="preview-location">Indore, India</span><br>
+                    <span id="preview-link">linkedin.com/in/anurag</span><br>
+                </div>
+            </header>
+
+            <div class="resume-body">
+                <section class="section">
+                    <h3>Profile</h3>
+                    <p id="preview-summary">Passionate developer with expertise in building scalable web applications.</p>
+                </section>
+
+                <section class="section">
+                    <h3>Experience</h3>
+                    <div id="preview-experience">Add your Experience here
+                        </div>
+                </section>
+
+                <section class="section">
+                    <h3>Projects</h3>
+                    <div id="preview-projects">Add all the Projects
+                        </div>
+                </section>
+
+                <section class="section">
+                    <h3>Education</h3>
+                    <div id="preview-education">Add your Education
+                        </div>
+                </section>
+
+                <section class="section">
+                    <h3>Skills</h3>
+                    <ul id="preview-skills" class="skills-list">Add your skills
+                        </ul>
+                </section>
+
+                <section class="section">
+                    <h3>Certifications & Languages</h3>
+                    <ul id="preview-extras" class="extras-list">Add all the Certificates
+                        </ul>
+                </section>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

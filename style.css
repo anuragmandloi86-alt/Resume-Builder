@@ -1,0 +1,181 @@
+/* LAYOUT */
+body {
+    font-family: 'Segoe UI', sans-serif;
+    margin: 0;
+    display: flex;
+    height: 100vh;
+    background-color: #f0f2f5;
+    overflow: hidden;
+}
+
+/* Sidebar */
+.builder-sidebar {
+    width: 400px;
+    background: #fff;
+    border-right: 1px solid #ddd;
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
+    box-shadow: 2px 0 10px rgba(0,0,0,0.05);
+}
+
+.sidebar-header {
+    padding: 20px;
+    background: #2c3e50;
+    color: white;
+}
+
+.tabs {
+    display: flex;
+    border-bottom: 1px solid #ddd;
+}
+.tab-btn {
+    flex: 1;
+    padding: 15px;
+    background: #f8f9fa;
+    border: none;
+    cursor: pointer;
+    font-weight: bold;
+
+}
+.tab-btn.active {
+    background: white;
+    border-bottom: 3px solid #3498db;
+    color: #3498db;
+}
+
+.tab-content {
+    display: none;
+    padding: 20px;
+}
+.tab-content.active {
+    display: block;
+}
+
+/* Form */
+.form-section { margin-bottom: 20px; border-bottom: 1px solid #eee; padding-bottom: 15px; }
+.form-section h3 { margin-top: 0; color: #333; font-size: 1.1rem; }
+.form-section label { display: block; margin-top: 10px; font-size: 0.85rem; color: #666; font-weight: 600; }
+.form-section small { color: #888; display: block; margin-bottom: 5px; }
+input, textarea {
+    width: 100%;
+    padding: 10px;
+    margin-top: 5px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    box-sizing: border-box;
+    font-family: inherit;
+}
+textarea { resize: vertical; }
+
+.template-buttons button {
+    display: block;
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 10px;
+    background: white;
+    border: 1px solid #3498db;
+    color: #3498db;
+    border-radius: 4px;
+    cursor: pointer;
+    text-align: left;
+    transition: 0.2s;
+}
+.template-buttons button:hover {
+    background: lightgrey;
+}
+
+.print-btn {
+    width: 100%;
+    padding: 15px;
+    background: #27ae60;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    font-size: 1rem;
+    cursor: pointer;
+    margin-top: 20px;
+}
+
+/* PREVIEW AREA */
+.resume-preview-area {
+    flex: 1;
+    padding: 40px;
+    background: #525659;
+    overflow-y: auto;
+    display: flex;
+    justify-content: center;
+}
+
+.resume {
+    background: white;
+    width: 210mm; /* A4 Width */
+    min-height: 297mm; /* A4 Height */
+    padding: 25mm;
+    box-shadow: 0 0 20px rgba(0,0,0,0.3);
+    box-sizing: border-box;
+    color: #333;
+}
+
+/* RESUME STRUCTURAL DEFAULTS */
+.resume-header { margin-bottom: 25px; }
+.name { margin: 0; text-transform: uppercase; }
+.title { margin: 5px 0; font-size: 1.1rem; }
+.contact-info { font-size: 0.9rem; margin-top: 10px; }
+
+.section { margin-bottom: 20px; }
+.section h3 { border-bottom: 1px solid #ddd; padding-bottom: 5px; margin-bottom: 10px; text-transform: uppercase; font-size: 1rem; letter-spacing: 1px; }
+
+.job, .project, .school { margin-bottom: 12px; }
+.job h4, .project h4, .school h4 { margin: 0; font-size: 1rem; }
+.company { font-size: 0.9rem; color: #555; font-style: italic; }
+.job ul, .project ul { margin: 5px 0 0 20px; padding: 0; font-size: 0.9rem; }
+.skills-list, .extras-list { padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 10px; }
+.skills-list li, .extras-list li { background: #eee; padding: 4px 10px; border-radius: 4px; font-size: 0.9rem; }
+
+/* TEMPLATE 1: CLASSIC (Standard) */
+.template-classic { font-family: 'Times New Roman', serif; }
+.template-classic .name { text-align: center; border-bottom: 2px solid #000; padding-bottom: 10px; }
+/* .template-classic .title, .template-classic .contact-info { text-align: center; } */
+.template-classic .section h3 { border-bottom: 1px solid #000; color: #000; }
+
+/* TEMPLATE 2: MODERN (Blue & Sans-Serif) */
+.template-modern { font-family: 'Helvetica', 'Arial', sans-serif; }
+.template-modern .name { color: #2980b9; font-size: 2.5rem; font-weight: 800; }
+.template-modern .section h3 { color: #2980b9; border-bottom: 2px solid #ecf0f1; }
+.template-modern .skills-list li { background: #eaf6ff; color: #2980b9; }
+
+/* TEMPLATE 3: CREATIVE (Teal & Clean) */
+.template-creative { font-family: 'Trebuchet MS', sans-serif; }
+.template-creative .resume-header { border-left: 5px solid #16a085; padding-left: 20px; }
+.template-creative .name { color: #16a085; }
+.template-creative .section h3 { background: #16a085; color: white; padding: 5px 10px; display: inline-block; border-radius: 3px; border-bottom: none; }
+
+/* TEMPLATE 4: MINIMAL (Centered & Grey) */
+.template-minimal { font-family: 'Verdana', sans-serif; text-align: center; }
+.template-minimal .resume-body { text-align: left; }
+.template-minimal .section h3 { text-align: center; border-bottom: 1px dotted #999; width: 50%; margin: 0 auto 15px auto; }
+.template-minimal .skills-list { justify-content: center; }
+
+/* TEMPLATE 5: EXECUTIVE (Bold & Authoritative) */
+.template-executive { font-family: 'Georgia', serif; }
+.template-executive .resume-header { background: #2c3e50; color: white; padding: 30px; margin: -25mm -25mm 25px -25mm; text-align: center; }
+.template-executive .contact-info { color: #bdc3c7; }
+.template-executive .section h3 { border-left: 4px solid #2c3e50; padding-left: 10px; border-bottom: none; background: #f9f9f9; }
+
+/*   PRINT MEDIA QUERY   */
+@media print {
+    body { background: white; display: block; height: auto; }
+    .builder-sidebar, .resume-preview-area { display: none; }
+    /* Show the resume container directly */
+    .resume-preview-area .resume {
+        display: block;
+        position: absolute;
+        top: 0; left: 0;
+        width: 100%;
+        margin: 0;
+        box-shadow: none;
+    }
+    /* Specifically force the visibility of the preview container wrapper so contents show */
+    .resume-preview-area { display: block; padding: 0; overflow: visible; }
+}
